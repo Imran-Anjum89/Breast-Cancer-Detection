@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health AI - High-Accuracy Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='images/header-logo.png') }}" class="nav-logo" alt="Logo"
+                style="margin-right: 20px;">
+            <a href="/">Home</a>
+            <a href="/about">About Breast Cancer</a>
+        </div>
+        <div class="nav-right">
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="content-card">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" style="width: 60px;">
+
+            <h2>High-Accuracy Health Analysis</h2>
+            <p>Please provide all 8 values for the most accurate AI-powered prediction.</p>
+            <p style="margin-bottom: 25px; margin-top: -10px;">
+                <a href="/about#data-guide"
+                    style="color: var(--primary-color); font-size: 0.9rem; text-decoration: underline;">
+                    <i class="fas fa-info-circle"></i> What is <b>mean</b> and <b>worst</b> values?
+                </a>
+            </p>
+
+            <form action="/predict" method="post" class="form-grid">
+
+                <div class="form-section">
+                    <h3>Mean Values</h3>
+                    <div class="form-group">
+                        <label for="mean-radius">Mean Radius (cm)</label>
+                        <input type="number" step="any" id="mean-radius" name="mean-radius" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mean-texture">Mean Texture (value)</label>
+                        <input type="number" step="any" id="mean-texture" name="mean-texture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mean-perimeter">Mean Perimeter (cm)</label>
+                        <input type="number" step="any" id="mean-perimeter" name="mean-perimeter" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mean-area">Mean Area (cm²)</label>
+                        <input type="number" step="any" id="mean-area" name="mean-area" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Worst Values</h3>
+                    <div class="form-group">
+                        <label for="worst-radius">Worst Radius (cm)</label>
+                        <input type="number" step="any" id="worst-radius" name="worst-radius" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="worst-texture">Worst Texture (value)</label>
+                        <input type="number" step="any" id="worst-texture" name="worst-texture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="worst-perimeter">Worst Perimeter (cm)</label>
+                        <input type="number" step="any" id="worst-perimeter" name="worst-perimeter" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="worst-area">Worst Area (cm²)</label>
+                        <input type="number" step="any" id="worst-area" name="worst-area" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="grid-column: 1 / -1; margin-top: 20px;">Analyze and
+                    Predict</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

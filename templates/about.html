@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Breast Cancer - Health AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .info-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .info-card h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+
+        .info-card h3 {
+            color: var(--primary-dark);
+            margin-top: 25px;
+            font-size: 1.2rem;
+        }
+
+        .info-card ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-card li {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='images/header-logo.png') }}" class="nav-logo" alt="Logo"
+                style="margin-right: 20px;">
+            <a href="/">Home</a>
+            <a href="/about" style="color: var(--primary-color); font-weight: 600;">About Breast Cancer</a>
+        </div>
+        <div class="nav-right">
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="info-card">
+            <h1 style="text-align: center; margin-bottom: 30px; color: var(--primary-dark);">Breast Cancer Awareness
+            </h1>
+
+            <p class="hero-text">
+                Breast cancer is the most common cancer in women worldwide.
+                Early detection is the key to successful treatment and survival.
+                This application uses Artificial Intelligence to analyze tumor characteristics and assist in early
+                diagnosis.
+            </p>
+
+            <h2>Why Early Detection Matters</h2>
+            <p>Finding breast cancer early reduces your risk of dying from the disease by 25-30% or more. Patients
+                diagnosed early often need less aggressive treatment and have a better quality of life.</p>
+
+            <h2>Common Symptoms</h2>
+            <ul>
+                <li><strong>New Lump:</strong> A lump or mass in the breast is the most common symptom.</li>
+                <li><strong>Swelling:</strong> Swelling of all or part of a breast (even if no lump is felt).</li>
+                <li><strong>Skin Changes:</strong> Skin irritation, dimpling, redness, scaliness, or thickening.</li>
+                <li><strong>Pain:</strong> Breast or nipple pain.</li>
+                <li><strong>Nipple Changes:</strong> Nipple retraction (turning inward) or discharge.</li>
+            </ul>
+
+            <h2>Risk Factors</h2>
+            <ul>
+                <li><strong>Age:</strong> The risk increases as you get older.</li>
+                <li><strong>Genetics:</strong> Family history of breast cancer.</li>
+                <li><strong>Lifestyle:</strong> Alcohol consumption, obesity, and lack of physical activity.</li>
+            </ul>
+
+            <h2 id="data-guide">Understanding the Analysis Data</h2>
+            <p>Our AI analyzes images of cells taken from a sample. To help you understand, here is what these numbers
+                represent in simple, real-world terms:</p>
+
+            <h3>The Measurements</h3>
+            <ul>
+                <li><strong>Radius (Size):</strong> Think of this as the distance from the center to the edge. It tells
+                    us <strong>how big</strong> the cell is, similar to measuring the radius of a coin or a ball.</li>
+                <li><strong>Texture (Surface):</strong> This measures <strong>how smooth or rough</strong> the surface
+                    appears. A low value means it's smooth (like a marble), while a high value means it's rough or bumpy
+                    (like a walnut).</li>
+                <li><strong>Perimeter (Outline):</strong> Imagine drawing a line all the way around the outside edge.
+                    This measures <strong>how long that outline is</strong>. Irregular, spiky shapes have a longer
+                    perimeter than smooth, round ones.</li>
+                <li><strong>Area (Total Space):</strong> This is the <strong>total amount of space</strong> the object
+                    covers in the image, similar to the floor area of a room.</li>
+            </ul>
+
+            <h3>Mean vs. Worst</h3>
+            <ul>
+                <li><strong>Mean Values:</strong> This is the <strong>average</strong> measurement found across all the
+                    cells in the sample. It gives a general idea of what the "typical" cell looks like.</li>
+                <li><strong>Worst Values:</strong> To be safe, doctors look for the <strong>largest or most
+                        irregular</strong> (worst) cell in the entire sample. Even if most look normal, one very
+                    abnormal cell is important to find.</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="/" class="btn" style="max-width: 300px;">Check Your Risk Now</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

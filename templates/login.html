@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Health AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='images/header-logo.png') }}" class="nav-logo" alt="Logo"
+                style="margin-right: 20px;">
+        </div>
+        <div class="nav-right">
+            <a href="/about">About Breast Cancer</a>
+        </div>
+    </nav>
+    <div class="main-container">
+        <div class="auth-card horizontal-layout">
+            <div class="auth-left">
+                <!-- Breast Cancer Ribbon Logo -->
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Breast Cancer Awareness Ribbon"
+                    class="ribbon-icon">
+                <h2>Welcome Back</h2>
+                <p>Your health journey is important. Please <strong>log in</strong> to securely access your detailed
+                    medical reports and track your progress over time. Consistency is key to better health monitoring.
+                </p>
+            </div>
+
+            <div class="auth-right">
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                <div class="error-message">{{ messages[0] }}</div>
+                {% endif %}
+                {% endwith %}
+
+                <form action="/login" method="post">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn">Login Securely</button>
+                </form>
+                <div class="message">
+                    <p><b>New here?</b> <a href="/signup">Create an Account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

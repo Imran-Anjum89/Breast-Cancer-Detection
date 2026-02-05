@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .navbar a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="/">Home</a>
+            <a href="/history">History</a>
+        </div>
+        <div class="nav-right">
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="content-card" style="max-width: 1000px;">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Breast Cancer Awareness Ribbon"
+                class="ribbon-icon" style="margin: 0 auto 1.5rem auto; display: block;">
+            <h2>My Prediction History</h2>
+            <div style="overflow-x: auto;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Mean Radius</th>
+                            <th>Mean Texture</th>
+                            <th>Mean Perimeter</th>
+                            <th>Mean Area</th>
+                            <th>Prediction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in predictions %}
+                        <tr>
+                            <td>{{ p.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>{{ p.mean_radius }}</td>
+                            <td>{{ p.mean_texture }}</td>
+                            <td>{{ p.mean_perimeter }}</td>
+                            <td>{{ p.mean_area }}</td>
+                            <td class="{{ 'status-benign' if p.prediction == 'Benign' else 'status-malignant' }}">{{
+                                p.prediction }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - Health AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .result-box {
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .result-box.malignant {
+            background-color: #fff2f2;
+            border: 1px solid #ffcccc;
+            color: #d9534f;
+        }
+
+        .result-box.benign {
+            background-color: #f0fff4;
+            border: 1px solid #cce5d4;
+            color: #28a745;
+        }
+
+        .result-box h2 {
+            margin: 0;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="{{ url_for('static', filename='images/header-logo.png') }}" class="nav-logo" alt="Logo"
+                style="margin-right: 20px;">
+            <a href="/">Home</a>
+            <a href="/about">About Breast Cancer</a>
+        </div>
+        <div class="nav-right">
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="content-card">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Breast Cancer Awareness Ribbon"
+                class="ribbon-icon">
+            {% if data == 'Benign' %}
+            <div class="result-box benign">
+                <h2>✓ Result: Benign (Non-Cancerous)</h2>
+            </div>
+
+            <div
+                style="background: #f8f9fa; padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #28a745;">
+                <h3 style="color: #28a745; margin-top: 0;">What does "Benign" mean?</h3>
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    <strong>Benign</strong> means the tumor or growth is <strong>NOT cancerous</strong>. This is good
+                    news!
+                    Benign tumors do not spread to other parts of the body and are generally not life-threatening.
+                </p>
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    <strong>What this means for you:</strong>
+                </p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>The cells are normal and not harmful</li>
+                    <li>No cancer is detected</li>
+                    <li>The growth will not spread to other organs</li>
+                    <li>Treatment may not be needed, or only minor procedures</li>
+                </ul>
+                <p style="margin-top: 15px; color: #666; font-style: italic;">
+                    However, it's still important to follow up with your doctor for regular monitoring and to confirm
+                    this result.
+                </p>
+            </div>
+            {% else %}
+            <div class="result-box malignant">
+                <h2>⚠ Result: Malignant (Cancerous)</h2>
+            </div>
+
+            <div
+                style="background: #fff8f8; padding: 25px; border-radius: 12px; margin: 20px 0; border-left: 4px solid #d9534f;">
+                <h3 style="color: #d9534f; margin-top: 0;">What does "Malignant" mean?</h3>
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    <strong>Malignant</strong> means the tumor is <strong>cancerous</strong>. This means the cells are
+                    abnormal
+                    and have the potential to grow and spread to other parts of the body if not treated.
+                </p>
+                <p style="margin-bottom: 15px; line-height: 1.8;">
+                    <strong>Types of Breast Cancer:</strong>
+                </p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Invasive Ductal Carcinoma (IDC):</strong> The most common type - cancer starts in milk
+                        ducts and spreads to breast tissue</li>
+                    <li><strong>Invasive Lobular Carcinoma (ILC):</strong> Starts in milk-producing glands and can
+                        spread</li>
+                    <li><strong>Other types:</strong> Include inflammatory breast cancer, triple-negative, and
+                        HER2-positive cancers</li>
+                </ul>
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    <strong style="color: #d9534f;">Important Next Steps:</strong>
+                </p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>See a doctor or oncologist immediately for confirmation</li>
+                    <li>Further tests (biopsy, imaging) will determine the exact type and stage</li>
+                    <li>Early detection greatly improves treatment success rates</li>
+                    <li>Many treatment options are available: surgery, chemotherapy, radiation, hormone therapy</li>
+                </ul>
+                <p
+                    style="margin-top: 15px; padding: 15px; background: white; border-radius: 8px; color: #333; font-weight: 500;">
+                    💪 Remember: This is just an AI prediction. A malignant result does NOT mean it's too late.
+                    Modern medicine has many effective treatments, and early detection saves lives. You are not alone in
+                    this journey.
+                </p>
+            </div>
+            {% endif %}
+
+            <a href="/" class="btn" style="max-width: 300px; display: inline-block;">Run Another Analysis</a>
+
+            <p class="message" style="margin-top: 30px; font-size: 0.8rem; color: #999;">
+                <strong>Disclaimer:</strong> This is an AI-powered prediction and not a medical diagnosis. Please
+                consult a qualified doctor for an accurate diagnosis and treatment plan.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,471 @@
+/* --- 1. Variables & Reset --- */
+:root {
+    --primary-color: #E91E63;
+    /* Pink */
+    --primary-dark: #C2185B;
+    --primary-light: #F8BBD0;
+    --accent-color: #880E4F;
+    --background-gradient: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-color: #333;
+    --text-muted: #666;
+    --shadow: 0 10px 30px rgba(233, 30, 99, 0.15);
+    --radius: 16px;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--background-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-color);
+}
+
+/* --- 2. Layout & Container --- */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.auth-card,
+.content-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 60px;
+    /* Increased padding for "zoom" feel */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 1000px;
+    /* Much wider for horizontal layout */
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Horizontal Layout Specifics */
+.horizontal-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    /* Reduced gap from 50px */
+    text-align: left;
+    transform: scale(1.1);
+    /* Zoom effect */
+    margin: 40px 0;
+    /* Add margin to compensate for scale */
+}
+
+.auth-left {
+    flex: 1;
+    text-align: center;
+    border-right: 2px solid rgba(233, 30, 99, 0.1);
+    /* Pinker separator */
+    padding-right: 30px;
+}
+
+.auth-right {
+    flex: 1.2;
+}
+
+/* Mobile Responsive adjustment - Vertical layout on mobile/tablet */
+@media (max-width: 768px) {
+    .horizontal-layout {
+        flex-direction: column;
+        text-align: center;
+        transform: scale(1);
+        /* Reset zoom on mobile */
+        margin: 20px 0;
+    }
+
+    .auth-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        padding-right: 0;
+        padding-bottom: 30px;
+        margin-bottom: 30px;
+    }
+
+    .auth-right {
+        width: 100%;
+    }
+}
+
+.content-card {
+    max-width: 1000px;
+    /* Wider for dashboard/form */
+    padding: 60px;
+    /* Ensure generous padding */
+}
+
+/* --- 3. Typography --- */
+h1,
+h2,
+h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* --- 4. Forms --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.form-section {
+    margin-bottom: 0;
+    /* Let grid handle gap */
+}
+
+.form-section h3 {
+    text-align: center;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+}
+
+/* --- 5. Buttons --- */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+/* --- 6. Ribbon Icon --- */
+.ribbon-icon {
+    width: 80px;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 4px 6px rgba(233, 30, 99, 0.2));
+}
+
+/* --- 7. Utility & Animations --- */
+.message {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Navbar Styles */
+/* Navbar Styles */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    /* Stronger shadow */
+    padding: 0 40px;
+    /* More padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 85px;
+    /* REDUCED HEADER */
+}
+
+.navbar a {
+    color: #555;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.2rem;
+    /* Larger text */
+    padding: 0 20px;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--primary-color);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-logo {
+    height: 65px;
+    /* Logo size adjusted */
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.message a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-message {
+    color: #DC3545;
+    background: #FFE6E6;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- 8. Tables (History Page) --- */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.history-table th,
+.history-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.history-table th {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.status-benign {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.status-malignant {
+    color: #f44336;
+    font-weight: bold;
+}
+
+/* Mobile-specific optimizations for home page */
+@media (max-width: 768px) {
+
+    /* Reduce main container padding on mobile */
+    .main-container {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 140px;
+        /* Account for fixed navbar */
+    }
+
+    /* Reduce card padding on mobile */
+    .content-card {
+        padding: 25px 20px;
+        margin: 0;
+    }
+
+    /* Make ribbon icon smaller on mobile */
+    .ribbon-icon {
+        width: 50px !important;
+        margin-bottom: 15px;
+    }
+
+    /* Reduce heading sizes on mobile */
+    .content-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+
+    .content-card p {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    /* Tighter form spacing on mobile */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-section {
+        margin-bottom: 20px;
+    }
+
+    .form-section h3 {
+        font-size: 1.1rem;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Reduce input padding on mobile */
+    input {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+
+    /* Reduce button padding on mobile */
+    .btn {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+
+    /* Reduce navbar height on mobile */
+    .navbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .nav-logo {
+        height: 50px;
+    }
+
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 0 10px;
+    }
+
+    /* About page mobile optimizations */
+    .info-card {
+        padding: 20px !important;
+        margin: 0 !important;
+    }
+
+    .info-card h1 {
+        font-size: 1.4rem !important;
+        margin-bottom: 15px !important;
+    }
+
+    .info-card h2 {
+        font-size: 1.2rem !important;
+        margin-top: 20px !important;
+    }
+
+    .info-card h3 {
+        font-size: 1rem !important;
+    }
+
+    .info-card p,
+    .info-card li {
+        font-size: 0.9rem !important;
+        line-height: 1.6 !important;
+    }
+
+    .hero-text {
+        font-size: 0.95rem !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Profile page mobile optimizations */
+    .profile-container {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        margin: 20px auto !important;
+    }
+
+    .profile-card,
+    .history-card {
+        padding: 20px !important;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 8px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* After/Results page mobile optimizations */
+    .result-box {
+        padding: 20px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .result-box h2 {
+        font-size: 1.2rem !important;
+    }
+}

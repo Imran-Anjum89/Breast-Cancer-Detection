@@ -1,0 +1,7 @@
+Flask==2.3.3
+Flask-Login==0.6.2
+PyMongo==4.5.0
+Werkzeug==2.3.7
+numpy
+scikit-learn
+gunicorn==21.2.0
