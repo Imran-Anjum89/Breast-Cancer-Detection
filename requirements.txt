@@ -5,3 +5,4 @@ Werkzeug==2.3.7
 numpy
 scikit-learn
 gunicorn==21.2.0
+python-dotenv==1.0.0
